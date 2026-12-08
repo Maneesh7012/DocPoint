@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">DocPoint</string>
+    <string name="tagline">Offline Document Toolbox</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_files">Files</string>
+    <string name="nav_tools">Tools</string>
+    <string name="nav_settings">Settings</string>
+    <string name="action_scan">Scan</string>
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_next">Next</string>
+    <string name="onboarding_get_started">Get started</string>
+    <string name="unlock_description">Enter the password for this file to unlock it. DocPoint can only unlock files you have the password for.</string>
+    <string name="exam_disclaimer">Exam specifications can change with each notification. Check the official notification before uploading.</string>
+    <string name="exam_live_capture_banner">This portal may require a live photo taken on its own page. Use this tool only for fields that accept uploads.</string>
+</resources>

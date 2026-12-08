@@ -1,0 +1,6 @@
+{
+  "name": "DocPoint",
+  "description": "All-in-one offline document toolbox: PDF reader, scanner, OCR, converter, and exam photo resizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

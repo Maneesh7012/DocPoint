@@ -1,0 +1,283 @@
+[
+  {
+    "examId": "kerala_psc",
+    "name": "Kerala PSC (Thulasi)",
+    "shortCode": "KPSC",
+    "photo": {
+      "widthPx": 150,
+      "heightPx": 200,
+      "minKb": 5,
+      "maxKb": 30,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 150,
+      "heightPx": 100,
+      "minKb": 5,
+      "maxKb": 30,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Light or plain white background",
+      "Name and date of photo printed at the bottom strip",
+      "Signature in black or blue ink on plain white paper"
+    ],
+    "needsTextStrip": true,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": null,
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "ssc",
+    "name": "SSC (CGL, CHSL, MTS, GD)",
+    "shortCode": "SSC",
+    "photo": {
+      "widthPx": 200,
+      "heightPx": 240,
+      "minKb": 20,
+      "maxKb": 50,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 140,
+      "heightPx": 60,
+      "minKb": 10,
+      "maxKb": 20,
+      "widthCm": 6.0,
+      "heightCm": 2.0
+    },
+    "combined": null,
+    "rules": [
+      "Plain light background without shadows",
+      "No spectacles, caps, or filters",
+      "Signature in black or blue ink filling ~80% of the box"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": "Live capture via the SSC app or webcam is required on newer SSC forms.",
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "upsc",
+    "name": "UPSC (CSE, CDS, NDA)",
+    "shortCode": "UPSC",
+    "photo": {
+      "widthPx": 400,
+      "heightPx": 400,
+      "minKb": 20,
+      "maxKb": 200,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "signature": {
+      "widthPx": 400,
+      "heightPx": 400,
+      "minKb": 20,
+      "maxKb": 100,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Dimensions allowed between 350 x 350 px and 500 x 500 px",
+      "Face must cover ~75% of the frame",
+      "Sign 3 times vertically in black ink on white paper in one file"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": true,
+    "liveCaptureNote": "UPSC requires live photo capture on its portal where enabled.",
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "ibps_sbi",
+    "name": "IBPS / SBI (PO, Clerk, RRB)",
+    "shortCode": "IBPS",
+    "photo": {
+      "widthPx": 200,
+      "heightPx": 230,
+      "minKb": 20,
+      "maxKb": 50,
+      "widthCm": 4.5,
+      "heightCm": 3.5
+    },
+    "signature": {
+      "widthPx": 140,
+      "heightPx": 60,
+      "minKb": 10,
+      "maxKb": 20,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Signature in black ink on white paper",
+      "No capital or block letters in signature"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": "Live photo capture is also required on the IBPS/SBI application portal.",
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "rrb",
+    "name": "RRB (NTPC, ALP, Group D)",
+    "shortCode": "RRB",
+    "photo": {
+      "widthPx": 413,
+      "heightPx": 531,
+      "minKb": 30,
+      "maxKb": 70,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 140,
+      "heightPx": 60,
+      "minKb": 30,
+      "maxKb": 49,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Photo 3.5 x 4.5 cm (413 x 531 px at 300 DPI)",
+      "Signature minimum 140 x 60 px in black ink on white paper",
+      "No capital or block letters in signature"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": "Newer RRB portals require live photo capture during registration.",
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "tnpsc",
+    "name": "TNPSC",
+    "shortCode": "TNPSC",
+    "photo": {
+      "widthPx": 275,
+      "heightPx": 354,
+      "minKb": 20,
+      "maxKb": 50,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 275,
+      "heightPx": 118,
+      "minKb": 10,
+      "maxKb": 20,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Light/white background passport photograph",
+      "Signature in black or blue ink on white paper"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": null,
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "uppsc",
+    "name": "UPPSC",
+    "shortCode": "UPPSC",
+    "photo": {
+      "widthPx": 413,
+      "heightPx": 531,
+      "minKb": 10,
+      "maxKb": 35,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 413,
+      "heightPx": 178,
+      "minKb": 5,
+      "maxKb": 20,
+      "widthCm": 3.5,
+      "heightCm": 1.5
+    },
+    "combined": {
+      "widthPx": 413,
+      "heightPx": 709,
+      "minKb": 10,
+      "maxKb": 50,
+      "widthCm": 3.5,
+      "heightCm": 6.0
+    },
+    "rules": [
+      "Combined photo on top + signature below in a single 3.5 x 6.0 cm JPEG",
+      "Total file size must not exceed 50 KB"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": null,
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "mpsc",
+    "name": "MPSC",
+    "shortCode": "MPSC",
+    "photo": {
+      "widthPx": 413,
+      "heightPx": 531,
+      "minKb": 20,
+      "maxKb": 50,
+      "widthCm": 3.5,
+      "heightCm": 4.5
+    },
+    "signature": {
+      "widthPx": 200,
+      "heightPx": 80,
+      "minKb": 10,
+      "maxKb": 20,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Photo 3.5 x 4.5 cm (20 to 50 KB)",
+      "Signature on plain white paper (10 to 20 KB)"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": null,
+    "lastUpdated": "2026-12"
+  },
+  {
+    "examId": "bpsc",
+    "name": "BPSC",
+    "shortCode": "BPSC",
+    "photo": {
+      "widthPx": 250,
+      "heightPx": 250,
+      "minKb": 10,
+      "maxKb": 25,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "signature": {
+      "widthPx": 220,
+      "heightPx": 100,
+      "minKb": 5,
+      "maxKb": 20,
+      "widthCm": null,
+      "heightCm": null
+    },
+    "combined": null,
+    "rules": [
+      "Prepare separate Hindi and English signatures under 20 KB each",
+      "Clear dark ink on plain white paper"
+    ],
+    "needsTextStrip": false,
+    "supportsTripleSignature": false,
+    "liveCaptureNote": "BPSC captures your photo live via webcam on its application page; use this preset for Hindi and English signatures.",
+    "lastUpdated": "2026-12"
+  }
+]
