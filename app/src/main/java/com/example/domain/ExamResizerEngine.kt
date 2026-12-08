@@ -214,6 +214,8 @@ object ExamResizerEngine {
         return out
     }
 
+    fun textStripHeightPx(targetH: Int): Int = maxOf(28, (targetH * 0.18f).roundToInt())
+
     private fun buildPhotoWithTextStrip(
         photo: Bitmap,
         targetW: Int,
@@ -224,11 +226,12 @@ object ExamResizerEngine {
         val out = Bitmap.createBitmap(targetW, targetH, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(out)
         canvas.drawColor(Color.WHITE)
-        val stripH = maxOf(28, (targetH * 0.18f).roundToInt())
+        val stripH = textStripHeightPx(targetH)
         val photoH = (targetH - stripH).coerceAtLeast(20)
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        drawFitOrFill(canvas, photo, Rect(0, 0, targetW, photoH), centerCrop = true, paint = paint)
+        // Anchor crop at the top (preserveTop = true) so the subject's head is never clipped
+        drawFitOrFill(canvas, photo, Rect(0, 0, targetW, photoH), centerCrop = true, preserveTop = true, paint = paint)
 
         val stripBg = Paint().apply { color = Color.WHITE }
         canvas.drawRect(0f, photoH.toFloat(), targetW.toFloat(), targetH.toFloat(), stripBg)
@@ -236,20 +239,30 @@ object ExamResizerEngine {
         val border = Paint().apply { color = Color.BLACK; strokeWidth = 1f }
         canvas.drawLine(0f, photoH.toFloat(), targetW.toFloat(), photoH.toFloat(), border)
 
+        val baseTextSize = (stripH * 0.34f).coerceIn(8f, 22f)
         val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.BLACK
             textAlign = Paint.Align.CENTER
             typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
-            textSize = (stripH * 0.34f).coerceIn(8f, 22f)
+            textSize = baseTextSize
         }
         val cx = targetW / 2f
         val line1 = name.trim().uppercase()
         val line2 = date.trim()
+        val maxTextW = (targetW - 8f).coerceAtLeast(20f)
         if (line1.isNotEmpty() && line2.isNotEmpty()) {
+            val widest = maxOf(textPaint.measureText(line1), textPaint.measureText(line2))
+            if (widest > maxTextW) {
+                textPaint.textSize = (baseTextSize * (maxTextW / widest)).coerceAtLeast(6f)
+            }
             canvas.drawText(line1, cx, photoH + stripH * 0.44f, textPaint)
             canvas.drawText(line2, cx, photoH + stripH * 0.84f, textPaint)
         } else {
             val single = line1.ifEmpty { line2 }
+            val w = textPaint.measureText(single)
+            if (w > maxTextW) {
+                textPaint.textSize = (baseTextSize * (maxTextW / w)).coerceAtLeast(6f)
+            }
             canvas.drawText(single, cx, photoH + stripH * 0.64f, textPaint)
         }
         return out
@@ -276,6 +289,7 @@ object ExamResizerEngine {
         bmp: Bitmap,
         dest: Rect,
         centerCrop: Boolean,
+        preserveTop: Boolean = false,
         paint: Paint
     ) {
         val dstW = dest.width().toFloat().coerceAtLeast(1f)
@@ -288,7 +302,7 @@ object ExamResizerEngine {
             val cropW = (dstW / scale).roundToInt().coerceIn(1, bmp.width)
             val cropH = (dstH / scale).roundToInt().coerceIn(1, bmp.height)
             val srcLeft = ((bmp.width - cropW) / 2).coerceAtLeast(0)
-            val srcTop = ((bmp.height - cropH) / 2).coerceAtLeast(0)
+            val srcTop = if (preserveTop) 0 else ((bmp.height - cropH) / 2).coerceAtLeast(0)
             val srcRect = Rect(srcLeft, srcTop, srcLeft + cropW, srcTop + cropH)
             canvas.drawBitmap(bmp, srcRect, dest, paint)
         } else {

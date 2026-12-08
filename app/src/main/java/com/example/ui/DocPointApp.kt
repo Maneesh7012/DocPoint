@@ -4,9 +4,15 @@ import android.net.Uri
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -220,7 +226,13 @@ fun DocPointApp(
         }
 
         Scaffold(
-            snackbarHost = { SnackbarHost(snackbarHostState) },
+            contentWindowInsets = WindowInsets(0, 0, 0, 0),
+            snackbarHost = {
+                SnackbarHost(
+                    hostState = snackbarHostState,
+                    modifier = if (currentMainTab == null) Modifier.navigationBarsPadding() else Modifier
+                )
+            },
             bottomBar = {
                 if (currentMainTab != null && !isWideScreen) {
                     DocPointBottomBar(
@@ -250,6 +262,7 @@ fun DocPointApp(
             ) {
                 if (currentMainTab != null && isWideScreen) {
                     NavigationRail(
+                        windowInsets = WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start),
                         header = {
                             FloatingActionButton(
                                 onClick = { navController.navigate(DocPointRoute.Scanner("DOCUMENT")) },

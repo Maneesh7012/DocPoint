@@ -580,6 +580,11 @@ fun ExamResizerScreen(
                 val spec = activeSpec ?: return@Scaffold
                 val preset = selectedPreset ?: return@Scaffold
                 val aspectRatio = (spec.widthPx.toFloat() / spec.heightPx.coerceAtLeast(1)).coerceIn(0.4f, 3.2f)
+                val hasStrip = preset.needsTextStrip && selectedKind == ExamAssetKind.PHOTO &&
+                    (stripName.isNotBlank() || stripDate.isNotBlank())
+                val stripH = if (hasStrip) ExamResizerEngine.textStripHeightPx(spec.heightPx) else 0
+                val photoAreaH = (spec.heightPx - stripH).coerceAtLeast(20)
+                val stripFraction = stripH.toFloat() / spec.heightPx.coerceAtLeast(1)
 
                 Column(
                     modifier = Modifier
@@ -589,61 +594,98 @@ fun ExamResizerScreen(
                         .padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp)
                 ) {
-                    // Aspect-locked crop preview with 75% face oval or 80% signature box guide
-                    Box(
+                    // Aspect-locked crop preview with live text strip (when enabled) and 75% face / 80% sig guide
+                    Column(
                         modifier = Modifier
                             .fillMaxWidth()
                             .aspectRatio(aspectRatio)
                             .clip(RoundedCornerShape(18.dp))
                             .background(Color.White)
                             .border(2.dp, MaterialTheme.colorScheme.primary, RoundedCornerShape(18.dp))
-                            .pointerInput(Unit) {
-                                detectDragGestures { change, drag ->
-                                    change.consume()
-                                    cropOffsetX = (cropOffsetX - drag.x / 600f).coerceIn(-0.45f, 0.45f)
-                                    cropOffsetY = (cropOffsetY - drag.y / 600f).coerceIn(-0.45f, 0.45f)
-                                }
-                            },
-                        contentAlignment = Alignment.Center
                     ) {
-                        val previewCrop = remember(bmp, cropZoom, cropOffsetX, cropOffsetY, whitenBg, cleanSignatureInk, selectedKind) {
-                            val cropped = cropBitmapWithZoomAndOffset(bmp, spec.widthPx, spec.heightPx, cropZoom, cropOffsetX, cropOffsetY)
-                            when {
-                                selectedKind == ExamAssetKind.SIGNATURE && cleanSignatureInk ->
-                                    ImageProcessor.cleanSignatureOnWhitePaper(cropped)
-                                selectedKind == ExamAssetKind.PHOTO && whitenBg ->
-                                    ImageProcessor.whitenPhotoBackground(cropped)
-                                else -> cropped
+                        Box(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .weight(1f - stripFraction)
+                                .pointerInput(Unit) {
+                                    detectDragGestures { change, drag ->
+                                        change.consume()
+                                        cropOffsetX = (cropOffsetX - drag.x / 600f).coerceIn(-0.45f, 0.45f)
+                                        cropOffsetY = (cropOffsetY - drag.y / 600f).coerceIn(-0.45f, 0.45f)
+                                    }
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            val previewCrop = remember(bmp, photoAreaH, cropZoom, cropOffsetX, cropOffsetY, whitenBg, cleanSignatureInk, selectedKind) {
+                                val cropped = cropBitmapWithZoomAndOffset(bmp, spec.widthPx, photoAreaH, cropZoom, cropOffsetX, cropOffsetY)
+                                when {
+                                    selectedKind == ExamAssetKind.SIGNATURE && cleanSignatureInk ->
+                                        ImageProcessor.cleanSignatureOnWhitePaper(cropped)
+                                    selectedKind == ExamAssetKind.PHOTO && whitenBg ->
+                                        ImageProcessor.whitenPhotoBackground(cropped)
+                                    else -> cropped
+                                }
+                            }
+                            Image(
+                                bitmap = previewCrop.asImageBitmap(),
+                                contentDescription = "Adjust preview",
+                                contentScale = ContentScale.FillBounds,
+                                modifier = Modifier.fillMaxSize()
+                            )
+
+                            // Overlay guide (75% face frame for Photo / 80% box for Signature)
+                            val guideColor = MaterialTheme.colorScheme.secondary
+                            Canvas(modifier = Modifier.fillMaxSize()) {
+                                if (selectedKind == ExamAssetKind.PHOTO) {
+                                    val ovalW = size.width * 0.64f
+                                    val ovalH = size.height * 0.72f
+                                    drawOval(
+                                        color = guideColor.copy(alpha = 0.7f),
+                                        topLeft = Offset((size.width - ovalW) / 2f, size.height * 0.08f),
+                                        size = Size(ovalW, ovalH),
+                                        style = Stroke(width = 4f)
+                                    )
+                                } else {
+                                    val boxW = size.width * 0.80f
+                                    val boxH = size.height * 0.80f
+                                    drawRect(
+                                        color = guideColor.copy(alpha = 0.7f),
+                                        topLeft = Offset((size.width - boxW) / 2f, (size.height - boxH) / 2f),
+                                        size = Size(boxW, boxH),
+                                        style = Stroke(width = 4f)
+                                    )
+                                }
                             }
                         }
-                        Image(
-                            bitmap = previewCrop.asImageBitmap(),
-                            contentDescription = "Adjust preview",
-                            contentScale = ContentScale.FillBounds,
-                            modifier = Modifier.fillMaxSize()
-                        )
 
-                        // Overlay guide (75% face frame for Photo / 80% box for Signature)
-                        val guideColor = MaterialTheme.colorScheme.secondary
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            if (selectedKind == ExamAssetKind.PHOTO) {
-                                val ovalW = size.width * 0.64f
-                                val ovalH = size.height * 0.72f
-                                drawOval(
-                                    color = guideColor.copy(alpha = 0.7f),
-                                    topLeft = Offset((size.width - ovalW) / 2f, size.height * 0.08f),
-                                    size = Size(ovalW, ovalH),
-                                    style = Stroke(width = 4f)
-                                )
-                            } else {
-                                val boxW = size.width * 0.80f
-                                val boxH = size.height * 0.80f
-                                drawRect(
-                                    color = guideColor.copy(alpha = 0.7f),
-                                    topLeft = Offset((size.width - boxW) / 2f, (size.height - boxH) / 2f),
-                                    size = Size(boxW, boxH),
-                                    style = Stroke(width = 4f)
-                                )
+                        if (hasStrip) {
+                            Column(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .weight(stripFraction)
+                                    .background(Color.White)
+                                    .border(0.5.dp, Color.Black),
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                verticalArrangement = Arrangement.Center
+                            ) {
+                                if (stripName.isNotBlank()) {
+                                    Text(
+                                        text = stripName.trim().uppercase(),
+                                        color = Color.Black,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.labelLarge,
+                                        maxLines = 1
+                                    )
+                                }
+                                if (stripDate.isNotBlank()) {
+                                    Text(
+                                        text = stripDate.trim(),
+                                        color = Color.Black,
+                                        fontWeight = FontWeight.Bold,
+                                        style = MaterialTheme.typography.labelMedium,
+                                        maxLines = 1
+                                    )
+                                }
                             }
                         }
                     }
@@ -713,7 +755,7 @@ fun ExamResizerScreen(
                         onClick = {
                             scope.launch {
                                 val cropped = withContext(Dispatchers.IO) {
-                                    cropBitmapWithZoomAndOffset(bmp, spec.widthPx, spec.heightPx, cropZoom, cropOffsetX, cropOffsetY)
+                                    cropBitmapWithZoomAndOffset(bmp, spec.widthPx, photoAreaH, cropZoom, cropOffsetX, cropOffsetY)
                                 }
                                 val outName = "${preset.shortCode}_${selectedKind.label}_${spec.widthPx}x${spec.heightPx}.jpg"
                                 val outFile = File(context.cacheDir, outName)
